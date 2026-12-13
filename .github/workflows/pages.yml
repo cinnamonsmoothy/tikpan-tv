@@ -33,6 +33,8 @@ jobs:
         run: node scripts/sync-youtube.mjs
       - name: Prepare public website
         run: node scripts/prepare-pages.mjs
+      - name: Test article publishing
+        run: node --test scripts/articles.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         id: artifact

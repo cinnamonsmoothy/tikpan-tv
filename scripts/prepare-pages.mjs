@@ -1,8 +1,12 @@
 import { renderFooters } from './render-footer.mjs';
-import { cp, mkdir, readdir, rm, lstat } from 'node:fs/promises';
+import { renderHeaders } from './render-header.mjs';
+import { prepareArticles } from './prepare-articles.mjs';
+import { cp, mkdir, readdir, rm, lstat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+await renderHeaders();
 await renderFooters();
+const publicArticles = await prepareArticles();
 const root = new URL('../', import.meta.url);
 const output = new URL('../_site/', import.meta.url);
 // Rebuild only the generated _site directory inside this project.
@@ -17,6 +21,8 @@ for (const entry of await readdir(root, {withFileTypes:true})) {
     await cp(new URL(entry.name, root), new URL(entry.name, output));
   }
 }
+// Publish only visible articles. Drafts and future stories stay in the source checkout.
+await writeFile(new URL('articles.json', output), JSON.stringify(publicArticles));
 await cp(new URL('assets/',root), new URL('assets/',output), {
   recursive:true,
   filter: source => {

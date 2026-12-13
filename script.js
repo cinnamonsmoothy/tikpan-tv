@@ -36,7 +36,7 @@ const scrollCopyObserver = !reducedMotion.matches && 'IntersectionObserver' in w
     }, { threshold: 0, rootMargin: '-10% 0px -10% 0px' })
   : null;
 const scrollCopySelectors = [
-  '.featured-heading', '.feature-card .video-info', '.featured-load',
+  '.featured-heading', '.feature-card .video-info',
   '.about-section .about-content', '.about-section .image-caption',
   '.radio-copy', '.radio-art', '.closing-inner > *',
   '.about-intro-copy', '.about-intro-description', '.about-story-copy',
@@ -157,7 +157,8 @@ function updateHeroScroll() {
   const travel = Math.max(1, heroJourney.offsetHeight - window.innerHeight - heroScene.offsetHeight);
   const progress = reducedMotion.matches ? 0 : clamp(-bounds.top / travel);
   const exit = reducedMotion.matches ? 0 : clamp((window.innerHeight - bounds.bottom) / (window.innerHeight * .68));
-  header.classList.toggle('is-hidden', !reducedMotion.matches && progress > .08 && featured.getBoundingClientRect().top > 150);
+  const firstStories = document.getElementById('news') || featured;
+  header.classList.toggle('is-hidden', !reducedMotion.matches && progress > .08 && firstStories.getBoundingClientRect().top > 150);
   if (progress === lastHeroProgress && exit === lastHeroExit && window.innerWidth === lastHeroWidth && window.innerHeight === lastHeroHeight) return;
   lastHeroProgress = progress;
   lastHeroExit = exit;
@@ -350,3 +351,40 @@ if (radioArt && radioPieces.length) {
   });
 }
 
+
+// Keep desktop and mobile navigation in sync with the selected page or section.
+(() => {
+  const links = [...document.querySelectorAll('.site-header .desktop-nav a, .site-header .mobile-nav-links a')];
+  const sectionHashes = new Map([['#top', 'home'], ['#news', 'news'], ['#featured', 'videos'], ['#radio', 'radio'], ['#radio-panel', 'radio']]);
+  const pageName = url => url.pathname.split('/').pop() || 'index.html';
+  function selection(url) {
+    const page = pageName(url);
+    if (page === 'about.html') return 'about';
+    if (page === 'advertise.html') return 'advertise';
+    if (page === 'contact.html') return 'contact';
+    if (page === 'article.html') return 'news';
+    if (page !== 'index.html') return '';
+    return sectionHashes.get(url.hash) || (url.searchParams.has('category') ? 'news' : 'home');
+  }
+  function highlight(url) {
+    const current = selection(url);
+    links.forEach(link => {
+      const target = new URL(link.href, location.href);
+      if (target.origin === location.origin && selection(target) === current) {
+        link.setAttribute('aria-current', ['about', 'advertise', 'contact'].includes(current) ? 'page' : 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+  highlight(new URL(location.href));
+  window.addEventListener('hashchange', () => highlight(new URL(location.href)));
+  window.addEventListener('popstate', () => highlight(new URL(location.href)));
+  document.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    const target = new URL(link.href, location.href);
+    if (target.origin === location.origin && pageName(target) === pageName(new URL(location.href))) highlight(target);
+  });
+})();
