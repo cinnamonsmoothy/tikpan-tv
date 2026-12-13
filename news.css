@@ -51,10 +51,8 @@
 .news-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.25rem;margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line)}
 .news-card-grid:empty{display:none}
 .news-card-grid .story-card p{font-size:.9375rem}
-.news-more{margin-top:2rem}
+.news-more{display:flex;justify-content:center;margin-top:2rem}
 .news-more:has([hidden]){display:none}
-.news-more .outline-button{cursor:pointer;background:transparent;color:#fff;font-size:.75rem}
-.news-more .outline-button:hover{color:#090a0c;background:white}
 .news-empty{font-size:1.125rem;line-height:1.7;color:#acb4c1;padding:3rem 0}
 .news-sidebar{border-left:1px solid var(--line);padding-left:1.5rem;min-width:0}
 .news-radio-promo{margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid var(--line)}
