@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { build } from './build.mjs';
+import { build, clean } from './build.mjs';
 import { prepareTemplates, toCatalogue, homeNews } from './publish.mjs';
 
 const config=JSON.parse(await readFile(new URL('./sitehoney.json',import.meta.url),'utf8'));
@@ -51,4 +51,13 @@ test('homepage exposes crawlable story links while preserving video and radio se
   for(const id of ['featured','radio','news']){assert.ok(html.includes('id="'+id+'"'));assert.ok(result.includes('id="'+id+'"'));}
   assert.match(result,/story-card--lead/);assert.doesNotMatch(result,/sample-/);
   assert.match(homeNews(html,[],card,config),/New stories are on the way/);
+});
+
+
+test('image layouts survive sanitisation without allowing injected CSS or attributes',()=>{
+  for(const layout of ['left','right','full']){
+    const html=clean('<img src="https://example.com/image.png" alt="Photo" data-image-align="'+layout+'" style="position:fixed" onerror="alert(1)">');
+    assert.ok(html.includes('data-image-align="'+layout+'"'));assert.doesNotMatch(html,/style=|onerror|alert/);
+  }
+  assert.match(clean('<img src="https://example.com/x.png" data-image-align="evil">'),/data-image-align="full"/);
 });

@@ -9,3 +9,10 @@
 .sitehoney-listing .news-card-grid{margin:2rem 0}
 .sitehoney-listing .empty-state{grid-column:1/-1;padding:2rem;border:1px solid #333b49;border-radius:8px;color:#b4becb}
 .news-all-stories{display:inline-flex;margin:1rem 0;font-size:.875rem;color:var(--red);text-decoration:underline;text-underline-offset:5px}
+
+/* SiteHoney image layout contract v1.1: position in the document anchors wrapping. */
+.article-body{display:flow-root}
+.article-body img{display:block;width:100%;max-width:100%;height:auto;float:none;clear:both;margin:1.5rem 0}
+.article-body img[data-image-align="left"]{float:left;clear:none;width:42%;margin:0.4rem 1.5rem 1rem 0}
+.article-body img[data-image-align="right"]{float:right;clear:none;width:42%;margin:0.4rem 0 1rem 1.5rem}
+@media(max-width:640px){.article-body img[data-image-align]{float:none;clear:both;width:100%;margin:1.5rem 0}}

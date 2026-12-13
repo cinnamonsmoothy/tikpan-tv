@@ -5,14 +5,14 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import sanitizeHtml from 'sanitize-html';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const httpsImage = value => { try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; } catch { return ''; } };
 export const clean = html => sanitizeHtml(html, {
   allowedTags: ['p','h2','h3','h4','strong','em','s','ul','ol','li','blockquote','a','br','hr','img','code','pre'],
-  allowedAttributes: {a:['href','title','rel'],img:['src','alt','title','loading']},
+  allowedAttributes: {a:['href','title','rel'],img:['src','alt','title','loading','data-image-align']},
   allowedSchemes: ['https','http','mailto','tel'], allowProtocolRelative: false,
-  transformTags: {a: (tag, attrs) => ({tagName:tag,attribs:{...attrs,rel:'noopener noreferrer'}}),img:(tag,attrs)=>({tagName:tag,attribs:{...attrs,src:httpsImage(attrs.src),loading:'lazy'}})},
+  transformTags: {a: (tag, attrs) => ({tagName:tag,attribs:{...attrs,rel:'noopener noreferrer'}}),img:(tag,attrs)=>({tagName:tag,attribs:{...attrs,src:httpsImage(attrs.src),loading:'lazy','data-image-align':['left','right','full'].includes(attrs['data-image-align'])?attrs['data-image-align']:'full'}})},
   exclusiveFilter: frame => frame.tag === 'img' && !httpsImage(frame.attribs.src),
 });
 const scriptJson = value => JSON.stringify(value).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
