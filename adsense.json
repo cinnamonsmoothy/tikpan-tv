@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "publisherId": "",
+  "placements": {
+    "news-leaderboard": "",
+    "news-sidebar": "",
+    "news-inline": "",
+    "home-videos": "",
+    "home-footer": "",
+    "about-inline": "",
+    "about-footer": "",
+    "article-leaderboard": "",
+    "article-sidebar": "",
+    "article-inline": "",
+    "article-footer": ""
+  }
+}

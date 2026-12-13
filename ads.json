@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "contactEmail": "tikpantv@gmail.com",
+  "placements": {
+    "news-leaderboard": null,
+    "news-sidebar": null,
+    "news-inline": null,
+    "home-videos": null,
+    "home-footer": null,
+    "about-inline": null,
+    "about-footer": null,
+    "article-leaderboard": null,
+    "article-sidebar": null,
+    "article-inline": null,
+    "article-footer": null
+  }
+}
