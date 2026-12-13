@@ -1,10 +1,16 @@
 name: Sync YouTube and publish Pages
+run-name: SiteHoney ${{ inputs.request_id || 'YouTube and website update' }}
 on:
   push:
     branches: [main, master]
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      request_id:
+        description: SiteHoney publication request
+        required: false
+        type: string
 permissions:
   contents: read
   pages: write
@@ -31,10 +37,16 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/sync-youtube.mjs
-      - name: Prepare public website
-        run: node scripts/prepare-pages.mjs
+      - name: Install pinned SiteHoney integration
+        run: npm ci --prefix sitehoney
+      - name: Build SEO articles and public website
+        run: node sitehoney/publish.mjs
+        env:
+          SITEHONEY_REQUEST_ID: ${{ inputs.request_id }}
       - name: Test article publishing
         run: node --test scripts/articles.test.mjs
+      - name: Test SiteHoney integration
+        run: node --test sitehoney/integration.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         id: artifact

@@ -362,7 +362,7 @@ if (radioArt && radioPieces.length) {
     if (page === 'about.html') return 'about';
     if (page === 'advertise.html') return 'advertise';
     if (page === 'contact.html') return 'contact';
-    if (page === 'article.html') return 'news';
+    if (page === 'article.html' || url.pathname.startsWith('/blog/')) return 'news';
     if (page !== 'index.html') return '';
     return sectionHashes.get(url.hash) || (url.searchParams.has('category') ? 'news' : 'home');
   }

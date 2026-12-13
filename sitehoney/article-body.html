@@ -1,0 +1,20 @@
+<article>
+  <header class="article-heading">
+    <div class="article-categories"><a href="/index.html?category=news#news">News</a></div>
+    <h1>{{title}}</h1>
+    <p class="article-standfirst">{{excerpt}}</p>
+    <div class="article-byline"><span>{{author}}</span><time datetime="{{publishedAt}}">{{date}}</time></div>
+  </header>
+  <div class="article-layout">
+    <div class="article-main">
+      <figure class="article-figure sitehoney-cover">{{coverImage}}</figure>
+      <div class="article-body" id="article-body">{{articleHtml}}</div>
+      <aside class="ad-slot ad-slot--wide ad-slot--in-story" data-ad-slot="article-inline" aria-label="Advertisement"></aside>
+      <div class="article-share"><button class="outline-button" type="button" id="copy-article">Copy story link</button><a href="mailto:?body={{articleUrl}}">Share by email</a><span id="share-status" role="status"></span></div>
+    </div>
+    <aside class="article-sidebar">
+      <div class="ad-slot ad-slot--rectangle" data-ad-slot="article-sidebar" aria-label="Advertisement"></div>
+      <div class="article-sidebar-note"><p class="news-kicker">Stories without borders</p><h2>Watch.<br>Listen.<br><em>Stay connected.</em></h2><a href="/index.html#featured">Watch Tikpan TV videos</a><a href="/index.html#radio">Discover Tikpan Radio</a></div>
+    </aside>
+  </div>
+</article>

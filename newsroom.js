@@ -9,7 +9,7 @@
   const dateLabel = date => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(date));
   const label = id => catalogue.categories.find(item => item.id === id)?.label || 'Stories';
   const categoryURL = id => `index.html${id === 'home' ? '' : `?category=${encodeURIComponent(id)}`}#news`;
-  const articleURL = article => `article.html?slug=${encodeURIComponent(article.slug)}`;
+  const articleURL = article => article.url || `/blog/${encodeURIComponent(article.slug)}/`;
   const publicArticles = () => model.publishedArticles(catalogue);
 
   function picture(article, eager = false) {
@@ -18,7 +18,7 @@
     return `<div class="story-image">${fallback}${src ? `<img class="story-photo" src="${escape(src)}" alt="${escape(article.image.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : ''}</div>`;
   }
   function bindImages(root) {
-    root.querySelectorAll('.story-photo').forEach(image => {
+    root.querySelectorAll('.story-photo, .article-cover').forEach(image => {
       const hide = () => { image.hidden = true; };
       image.addEventListener('error', hide, {once:true});
       if (image.complete && !image.naturalWidth) hide();
@@ -74,7 +74,24 @@
   function renderArticle() {
     const mount = $('#article-content');
     if (!mount) return;
+    if (mount.hasAttribute('data-sitehoney-rendered')) {
+      // The complete canonical article is already in HTML. Enhance without replacing it.
+      const article = publicArticles().find(item => articleURL(item) === location.pathname);
+      $('#copy-article')?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(location.href); $('#share-status').textContent = 'Link copied.'; }
+        catch { $('#share-status').textContent = 'Copy the link from your browser’s address bar.'; }
+      }, {once:true});
+      const relatedGrid = $('#related-grid');
+      if (article && relatedGrid) {
+        relatedGrid.replaceChildren(...publicArticles().filter(item => item.id !== article.id).slice(0,3).map(item => card(item)));
+        $('#related-stories').hidden = !relatedGrid.children.length;
+        bindImages(relatedGrid);
+      }
+      bindImages(mount);
+      return;
+    }
     const article = publicArticles().find(item => item.slug === new URLSearchParams(location.search).get('slug'));
+    if (article?.url) { location.replace(article.url); return; }
     if (!article) {
       document.title = 'Story not found — Tikpan TV';
       mount.innerHTML = '<div class="article-not-found"><h1 class="editorial-title">This story isn’t available.</h1><p>It may have moved or is yet to be published.</p><a class="solid-button" href="index.html#news">Explore the latest stories</a></div>';

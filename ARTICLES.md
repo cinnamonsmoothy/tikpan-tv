@@ -1,48 +1,16 @@
-# Articles and advertising
+# SiteHoney articles and advertising
 
-The site remains a buildless static website. The future writing portal only needs to produce `articles.json` in this format, or serve that public catalogue at the same URL. No frontend rewrite is needed.
+Live Tikpan TV articles come from SiteHoney Blog Writer, using website ID `site-be9d371d-2cb9-4c53-8869-a4708d7a76f1`. Add/edit a story in the portal under **Tikpan TV** and click **Publish article** or **Update live article**. Keep the portal open until the website publishing status says **Live**. Unpublishing or deleting a live story triggers another Pages deployment.
 
-## Add an article
+The public integration contract is https://app.sitehoney.co.uk/docs/blog-integration/v1.0.0/ . The pinned generator is in `sitehoney/build.mjs`; Tikpan's adapter is `sitehoney/publish.mjs`, with the article fragment, card and styles beside it. Do not create a competing Pages workflow or modify generated output manually.
 
-Add a record to the `articles` array in `articles.json`. Categories are defined once in the `categories` array. Their IDs are: `news`, `sports`, `business`, `politics`, `entertainment`, `africa`, `world`, `lifestyle`, `science-technology`. Home shows all published categories.
+The single `.github/workflows/sitehoney-pages.yml` workflow preserves the existing twice-hourly YouTube sync, and also runs on repository pushes and portal requests. It fetches only published SiteHoney posts, prepares the existing public site, generates complete HTML at `/blog/{slug}/`, updates the homepage news cards, and deploys `_site/`. Generated story files are never committed to the repository. A failed fetch/build preserves the previous live website.
 
-```json
-{
-  "id": "a-new-story",
-  "slug": "a-new-story",
-  "title": "A new story from our community",
-  "categories": ["news", "africa"],
-  "status": "published",
-  "publishedAt": "2026-12-03T12:00:00Z",
-  "updatedAt": "2026-12-03T12:00:00Z",
-  "featured": false,
-  "author": "Reporter name",
-  "excerpt": "A short description for the story cards and article introduction.",
-  "image": {
-    "src": "assets/my-story.webp",
-    "alt": "Describe what the photograph shows",
-    "credit": "Photo: Photographer name"
-  },
-  "contentType": "article",
-  "body": [
-    { "type": "paragraph", "text": "Your opening paragraph." },
-    { "type": "heading", "text": "A section heading" },
-    { "type": "paragraph", "text": "More of your reporting." },
-    { "type": "quote", "text": "An attributed quote in your reporting." },
-    { "type": "list", "items": ["First point", "Second point"] }
-  ]
-}
-```
+All current portal articles appear under **News**, as requested. Other topic filters remain available but empty until category support is added to the portal. The 90 starter summaries have been removed from the live source catalogue; `articles.json` now keeps category definitions and an empty preview list. Do not put real draft articles in that source file. `articles-data.js` is the generated browser fallback; deployed copies contain the public portal catalogue, while the committed preview has no starter articles.
 
-`id` and `slug` must be unique. Slugs use lowercase letters, numbers and hyphens. Articles may appear in several categories. `featured: true` puts a story before other stories in the Home view; all category views are newest first. Text is rendered as text, not HTML. `image` and `source` are optional. Without an image the site shows a branded category graphic.
+Canonical article HTML contains the full sanitised body, inline images, title, description, canonical URL and BlogPosting structured data. `/blog/` lists all stories and `/blog/sitemap.xml` lists their canonical URLs. Missing and successfully unpublished clean URLs return GitHub Pages HTTP 404. Old `article.html?slug=...` links redirect in the browser when the article still exists; the legacy shell itself is noindex.
 
-Use `status: "draft"` for unpublished content. A published record with a future `publishedAt` is also hidden. `node scripts/prepare-pages.mjs` validates the catalogue, rebuilds the browser bundle, and publishes only visible records to `_site/articles.json`. Drafts and future stories are omitted from the public bundle and public JSON. The existing scheduled GitHub Pages workflow rebuilds the site twice an hour, so scheduled articles become visible on the next successful deployment. Do not publish the raw source folder if it contains private drafts; publish `_site/`.
-
-On HTTP the browser requests fresh `articles.json` and falls back to `articles-data.js` if that request fails. Opening a page directly from disk uses `articles-data.js`; run `node scripts/prepare-articles.mjs` after changing JSON to refresh this fallback. The GitHub Pages build does this automatically. Article URLs use `article.html?slug=a-new-story`; category URLs use `index.html?category=business#news`.
-
-The starter catalogue contains 90 short, rewritten summaries: ten in each of the nine topic categories. Home combines all categories. Records use `contentType: "article"` and `author: "Tikpan TV"`. Images use the original article's hosted image URL. Editorial references are kept outside the website repository and public build. This is a saved snapshot, not an automatic feed.
-
-To replace an article, update its title, excerpt, body, dates, author and image. You can keep its ID and slug to preserve the URL, or add a new record and delete the starter. The category view initially shows seven stories; “More stories” reveals the remainder. Each topic currently has ten stories, so the first click reveals its final three.
+For local preview, run `npm ci --prefix sitehoney`, `node sitehoney/publish.mjs`, then serve `_site/` over HTTP. This reads the public published feed; no Firebase administrator credential or GitHub App key belongs in this repository. The website's video sync still uses the existing Actions `YOUTUBE_API_KEY` secret. Advertising settings below continue to work on the new article pages.
 
 ## Configure an advertisement
 
@@ -85,9 +53,10 @@ Direct image creatives scale to the available space. The campaign enquiry page p
 Edit `components/site-header.html` and `components/site-footer.html` for navigation changes. `scripts/prepare-pages.mjs` renders both into Home, About, Advertise and Article pages, preserving direct-file previews. To refresh only the header/footer, use `node scripts/render-header.mjs` and `node scripts/render-footer.mjs`.
 
 ```sh
-node scripts/prepare-pages.mjs
-node --test scripts/articles.test.mjs scripts/sync-youtube.test.mjs
+npm ci --prefix sitehoney
+node sitehoney/publish.mjs
+node --test scripts/articles.test.mjs scripts/sync-youtube.test.mjs sitehoney/integration.test.mjs
 python3 -m http.server 8765 --directory _site
 ```
 
-The tests cover category coverage, unique articles, draft/schedule exclusion, invalid input, safe URLs, native article body blocks and the public build. The browser should additionally be checked for category navigation/history, article links, mobile navigation, video opening, radio controls, and campaign brief download.
+The tests cover catalogue validation, draft/schedule exclusion, safe URLs, the public build, SiteHoney mapping, initial article HTML/metadata, inline-image sanitisation, homepage links and article removal. The browser should additionally be checked for category navigation/history, article links, mobile navigation, video opening, radio controls, and campaign brief download.

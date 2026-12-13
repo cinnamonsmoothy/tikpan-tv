@@ -5,13 +5,13 @@ import '../content-model.js';
 
 const { validateCatalogue, publishedArticles, safeURL } = globalThis.TikpanContentModel;
 const saved = JSON.parse(await readFile(new URL('../articles.json', import.meta.url), 'utf8'));
-const fresh = () => structuredClone(saved);
+const fresh = () => ({...structuredClone(saved), articles: [0,1].map(i=>({id:'test-'+i,slug:'test-'+i,title:'Test story '+i,categories:['news'],status:'published',publishedAt:'2026-12-01T10:00:00Z',updatedAt:'2026-12-01T10:00:00Z',featured:false,author:'Tikpan TV',excerpt:'A test article summary',contentType:'article',body:[{type:'paragraph',text:'Original test story content.'}],image:{src:'assets/optimized/tikpan-logo.webp',alt:'Tikpan TV'}}))});
 
-test('catalogue has ten articles per category with Tikpan TV bylines and original article images', () => {
+test('source retains category definitions but publishes no starter articles', () => {
   validateCatalogue(saved);
-  assert.equal(saved.articles.length, 90);
-  for (const category of saved.categories) assert.equal(saved.articles.filter(article => article.categories.includes(category.id)).length, 10, category.id);
-  assert.ok(saved.articles.every(article => article.contentType === 'article' && article.author === 'Tikpan TV' && !article.source && article.image?.src.startsWith('https://cdn.modernghana.com/') && article.image.alt));
+  assert.equal(saved.articles.length, 0);
+  assert.equal(saved.categories.length, 9);
+  assert.ok(saved.categories.some(category => category.id === 'news'));
 });
 test('drafts and future-dated stories are excluded and public stories sort newest first', () => {
   const data = fresh();

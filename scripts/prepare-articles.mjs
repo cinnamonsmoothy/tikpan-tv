@@ -3,9 +3,9 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import '../content-model.js';
 
-export async function prepareArticles() {
+export async function prepareArticles(input) {
   const root = new URL('../', import.meta.url);
-  const catalogue = globalThis.TikpanContentModel.validateCatalogue(JSON.parse(await readFile(new URL('articles.json', root), 'utf8')));
+  const catalogue = globalThis.TikpanContentModel.validateCatalogue(input || JSON.parse(await readFile(new URL('articles.json', root), 'utf8')));
   const ads = JSON.parse(await readFile(new URL('ads.json', root), 'utf8'));
   const adsense = JSON.parse(await readFile(new URL('adsense.json', root), 'utf8'));
   if (ads.schemaVersion !== 1 || !ads.placements || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ads.contactEmail)) throw new Error('Invalid advertising configuration');

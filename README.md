@@ -1,6 +1,6 @@
 # Tikpan TV site
 
-The homepage now includes Tikpan Journal between the globe intro and Featured Stories, with ten category links, JSON-driven stories and advertising slots. The menu links to Home, Videos, Tikpan Radio, Advertise, About and the YouTube channel. See [ARTICLES.md](ARTICLES.md) for the article format, advertising configuration and future writing-portal integration. The shared header is `components/site-header.html`; `node scripts/prepare-pages.mjs` prepares all four pages for hosting and excludes draft articles from the published files.
+The homepage now includes Tikpan Journal between the globe intro and Featured Stories, with ten category links, SiteHoney-managed stories and advertising slots. The menu links to Home, Videos, Tikpan Radio, Advertise, About and the YouTube channel. See [ARTICLES.md](ARTICLES.md) for the article format, advertising configuration and SiteHoney publishing integration. The shared header is `components/site-header.html`; `node scripts/prepare-pages.mjs` prepares all four pages for hosting and excludes draft articles from the published files.
 
 Open `index.html` directly to view the site. The globe texture and geography are packaged as a regular local script so the interactive hero also works from a `file://` page. You can still serve the folder over HTTP when developing or publishing it.
 
@@ -29,7 +29,7 @@ Globe dependencies and maps are stored locally: the Earth texture from the Three
 
 The repository root should contain `index.html`, `scripts/` and `.github/`. Set **Settings ? Pages ? Source** to **GitHub Actions**. Add the Google Cloud YouTube key as the repository Actions secret `YOUTUBE_API_KEY` (never in source files).
 
-`.github/workflows/pages.yml` syncs the channel at minutes 17 and 47 each hour, on pushes to `main`/`master`, or manually from Actions. Use `main` or `master` as the default branch. It retrieves all uploads with pagination, refreshes titles, YouTube-hosted thumbnails, durations and view counts, then deploys a static catalogue with the site. The existing cards, Load More and Popular Stories use this generated catalogue without frontend changes. Videos themselves still play through YouTube embeds.
+`.github/workflows/sitehoney-pages.yml` syncs the channel at minutes 17 and 47 each hour, on pushes to `main`/`master`, or manually from Actions. Use `main` or `master` as the default branch. It retrieves all uploads with pagination, refreshes titles, YouTube-hosted thumbnails, durations and view counts, then deploys a static catalogue with the site. The existing cards, Load More and Popular Stories use this generated catalogue without frontend changes. Videos themselves still play through YouTube embeds.
 
 The deployment submits the artifact ID returned by `upload-pages-artifact` directly to GitHub's Pages deployment API, with the workflow's OIDC token and existing Pages environment. It polls for success and cancels on timeout. This avoids the artifact-discovery failure that blocked the standard deployment action even though the uploaded artifact was available through GitHub's API.
 
@@ -51,3 +51,8 @@ The radio uses a lazily created Web Audio gain control to change volume on mobil
 
 
 Mobile radio playback now fetches the live MP3 stream, decodes it with the pinned `mpg123-decoder` 1.0.2 worker and plays PCM buffers through the gain control. It does not use an HTML media-element source, avoiding browsers that play live media outside the Web Audio graph. Decoding loads only on Play, queues about three seconds of audio and stops the fetch, worker and scheduled buffers on Pause. Desktop retains native media playback through Web Audio. Decoder source, integrity and license notices are in `assets/radio/`.
+
+
+## SiteHoney Blog Writer
+
+Tikpan TV is connected to SiteHoney using the public [integration guide](https://app.sitehoney.co.uk/docs/blog-integration/v1.0.0/). See [ARTICLES.md](ARTICLES.md) for publishing and local preview. All new portal articles appear under News, with clean `/blog/{slug}/` URLs and complete SEO HTML. The existing YouTube-sync workflow remains the only Pages deployment path; it now also accepts SiteHoney publication requests. Placeholder articles are excluded. Generated article output is never committed.

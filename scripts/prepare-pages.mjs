@@ -4,9 +4,10 @@ import { prepareArticles } from './prepare-articles.mjs';
 import { cp, mkdir, readdir, rm, lstat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+export async function preparePages({catalogue} = {}) {
 await renderHeaders();
 await renderFooters();
-const publicArticles = await prepareArticles();
+const publicArticles = await prepareArticles(catalogue);
 const root = new URL('../', import.meta.url);
 const output = new URL('../_site/', import.meta.url);
 // Rebuild only the generated _site directory inside this project.
@@ -32,3 +33,6 @@ await cp(new URL('assets/',root), new URL('assets/',output), {
   }
 });
 console.log('Prepared public website in _site/.');
+return publicArticles;
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await preparePages();

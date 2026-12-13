@@ -202,3 +202,5 @@
 .contact-options-grid p{font-size:1rem;line-height:1.75;color:#b5becc;margin-bottom:1.5rem}
 @media(min-width:701px) and (max-width:1200px){.site-header .desktop-nav{gap:clamp(.65rem,1.2vw,1rem);margin-right:1rem}}
 @media(max-width:700px){.contact-hero{grid-template-columns:1fr;padding-top:115px;padding-bottom:3rem;gap:2.5rem}.contact-lead{font-size:1rem}.contact-options{padding-top:2.5rem;padding-bottom:3.5rem}.contact-options-grid{grid-template-columns:1fr;gap:2rem}.contact-options-grid article{padding:0 0 2rem;border-right:0;border-bottom:1px solid var(--line)}.contact-options-grid article:last-child{padding-bottom:0;border-bottom:0}}
+.news-all-stories{display:flex;justify-content:center;margin-top:1.25rem;font-size:.875rem;color:var(--red)}
+.news-all-stories a{text-decoration:underline;text-underline-offset:5px}
