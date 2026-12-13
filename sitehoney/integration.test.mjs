@@ -32,7 +32,9 @@ test('canonical article HTML contains the complete body, metadata, native layout
     assert.match(html,/<base href="\/">/);assert.match(html,/data-sitehoney-rendered/);assert.match(html,/data-ad-slot="article-sidebar"/);assert.match(html,/site-header/);assert.match(html,/site-footer/);
     assert.match(html,/alt="An accessible chart"/);assert.doesNotMatch(html,/alert\(1\)|javascript:|Loading story|name="robots" content="noindex/);
     const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert.equal(schema.headline,fixture.title);assert.equal(schema.mainEntityOfPage,'https://tikpan.tv/blog/integration-verification/');
-    assert.match(await readFile(join(outDir,'blog/index.html'),'utf8'),/href="https:\/\/tikpan.tv\/blog\/integration-verification\/"/);
+    const listing=await readFile(join(outDir,'blog/index.html'),'utf8');
+    assert.match(listing,/href="https:\/\/tikpan.tv\/blog\/integration-verification\/"/);
+    assert.match(listing,/id="blog-listing"/);assert.doesNotMatch(listing,/id="article-content"/);
     assert.match(await readFile(join(outDir,'blog/sitemap.xml'),'utf8'),/integration-verification/);
     assert.equal(await readFile(join(outDir,'index.html'),'utf8'),'Existing Tikpan homepage');
     await build({config,posts:[],outDir,packageDir:resolve('sitehoney')});
