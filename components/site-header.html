@@ -1,29 +1,8 @@
 <header class="site-header" id="site-header" data-component="site-header">
-    <a class="brand" href="{{HOME_URL}}" aria-label="Tikpan TV home"><img src="assets/optimized/tikpan-logo.webp" width="640" height="214" alt="Tikpan TV"></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="{{HOME_URL}}" {{HOME_CURRENT}}>Home</a>
-      <a href="{{NEWS_URL}}">News</a>
-      <a href="{{VIDEOS_URL}}">Videos</a>
-      <a href="{{RADIO_URL}}">Tikpan Radio</a>
-      <a href="advertise.html" {{ADVERTISE_CURRENT}}>Advertise</a>
-      <a href="about.html" {{ABOUT_CURRENT}}>About</a>
-      <a href="contact.html" {{CONTACT_CURRENT}}>Contact</a>
-    </nav>
-    <a class="header-cta" href="https://www.youtube.com/@TikpanTV" target="_blank" rel="noopener noreferrer">Tikpan TV</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <div class="hero-stars menu-stars" aria-hidden="true"></div>
-      <img class="mobile-nav-satellite" data-src="assets/optimized/satellite.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="" aria-hidden="true">
-      <div class="mobile-nav-links">
-        <a href="{{HOME_URL}}" {{HOME_CURRENT}}><span class="menu-link-label">Home</span><span class="menu-link-detail">Stories without borders</span></a>
-        <a href="{{NEWS_URL}}"><span class="menu-link-label">News</span><span class="menu-link-detail">The latest from Tikpan TV</span></a>
-        <a href="{{VIDEOS_URL}}"><span class="menu-link-label">Videos</span><span class="menu-link-detail">Watch our featured stories</span></a>
-        <a href="{{RADIO_URL}}"><span class="menu-link-label">Tikpan Radio</span><span class="menu-link-detail">The sound of Africa</span></a>
-        <a href="advertise.html" {{ADVERTISE_CURRENT}}><span class="menu-link-label">Advertise</span><span class="menu-link-detail">Put your brand in the story</span></a>
-        <a href="about.html" {{ABOUT_CURRENT}}><span class="menu-link-label">About</span><span class="menu-link-detail">Get to know Tikpan TV</span></a>
-        <a href="contact.html" {{CONTACT_CURRENT}}><span class="menu-link-label">Contact</span><span class="menu-link-detail">Start a conversation</span></a>
-        <a href="https://www.youtube.com/@TikpanTV" target="_blank" rel="noopener noreferrer"><span class="menu-link-label">Tikpan TV</span><span class="menu-link-detail">Watch on YouTube</span></a>
-      </div>
-      <p class="mobile-nav-signoff">Africa has a story.<br><em>We say the facts.</em></p>
-    </nav>
-  </header>
+  <div class="section-inner masthead">
+    <a class="brand" href="{{HOME_URL}}" aria-label="Tikpan TV home"><img src="assets/optimized/tikpan-logo.webp" width="640" height="214" alt="Tikpan TV"><span>We say the facts</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="{{HOME_URL}}" {{HOME_CURRENT}}>Home</a><a href="{{NEWS_URL}}">News</a><a href="{{VIDEOS_URL}}">Videos</a><a href="{{RADIO_URL}}">Tikpan Radio</a><a href="advertise.html" {{ADVERTISE_CURRENT}}>Advertise</a><a href="about.html" {{ABOUT_CURRENT}}>About</a><a href="contact.html" {{CONTACT_CURRENT}}>Contact</a></nav>
+    <div class="masthead-actions"><button class="search-toggle icon-button" type="button" aria-label="Search stories" aria-expanded="false" aria-controls="site-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
+  </div>
+  <div class="search-panel" id="site-search" hidden><form class="section-inner search-form" action="index.html" role="search"><label for="story-search">Search Tikpan TV</label><div><input id="story-search" name="q" type="search" placeholder="Search stories, people and places…" autocomplete="off"><button class="solid-button" type="submit">Search <span aria-hidden="true"></span></button></div></form></div>
+</header>
