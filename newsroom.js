@@ -3,12 +3,12 @@
   let catalogue = model.validateCatalogue(window.TIKPAN_CONTENT);
   let advertising = window.TIKPAN_ADS;
   let adsense = window.TIKPAN_ADSENSE;
-  let category = 'home', shown = 7, search = '';
+  let category = 'home', shown = 7, search = '', page = 1, offset = 0;
   const $ = selector => document.querySelector(selector);
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const dateLabel = date => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(date));
   const label = id => catalogue.categories.find(item => item.id === id)?.label || 'Stories';
-  const categoryURL = id => `index.html${id === 'home' ? '' : `?category=${encodeURIComponent(id)}`}#news`;
+  const categoryURL = id => id === 'home' ? '/' : id === 'news' ? '/news/' : `/news/${encodeURIComponent(id)}/`;
   const articleURL = article => article.url || `article.html?slug=${encodeURIComponent(article.slug)}`;
   const publicArticles = () => model.publishedArticles(catalogue);
 
@@ -42,19 +42,24 @@
   function readCategory() {
     const params = new URLSearchParams(location.search);
     search = (params.get('q') || '').trim().slice(0, 200);
-    const requested = params.get('category') || 'home';
+    const hub = location.pathname.match(/^\/news\/(?:([a-z-]+)\/)?(?:page\/(\d+)\/)?$/);
+    const requested = hub ? (hub[1] || 'news') : params.get('category') || 'home';
+    page = Number(location.pathname.match(/\/page\/(\d+)\//)?.[1] || 1);
+    offset = hub ? (page - 1) * 12 : 0;
+    shown = hub ? 12 : 7;
     category = catalogue.categories.some(item => item.id === requested) ? requested : 'home';
   }
   function renderNews() {
     const top = $('#news-top'), grid = $('#news-grid');
     if (!top || !grid) return;
     renderCategories();
-    $('#news-title').textContent = search ? 'Search results' : category === 'home' ? 'Top stories' : label(category);
+    const searchPage = location.pathname === '/search/';
+    $('#news-title').textContent = searchPage && !search ? 'Search stories' : search ? 'Search results' : category === 'home' ? 'Top stories' : label(category) + (page > 1 ? ` — Page ${page}` : '');
     if ($('#story-search')) $('#story-search').value = search;
     $('#news-description').textContent = search ? `Stories matching “${search}”` : category === 'home' ? 'A closer look at Africa. A wider view of the world.' : `The latest in ${label(category).toLowerCase()}. An African perspective.`;
-    const articles = publicArticles().filter(article => (category === 'home' || article.categories.includes(category)) && (!search || `${article.title} ${article.excerpt} ${article.body.map(block => block.text || block.items?.join(' ') || '').join(' ')}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())));
+    const articles = publicArticles().filter(article => (!searchPage || Boolean(search)) && (category === 'home' || article.categories.includes(category)) && (!search || `${article.title} ${article.excerpt} ${article.body.map(block => block.text || block.items?.join(' ') || '').join(' ')}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())));
     if (category === 'home') articles.sort((a,b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
-    const visible = articles.slice(0, shown);
+    const visible = articles.slice(offset, offset + shown);
     top.replaceChildren(); grid.replaceChildren();
     if (visible.length) {
       top.append(card(visible[0], 'story-card--lead'));
@@ -67,11 +72,11 @@
     } else {
       const empty = document.createElement('p');
       empty.className = 'news-empty';
-      empty.textContent = search ? 'No stories match your search. Try a different word or browse a category.' : 'New stories are on the way. Explore another category in the meantime.';
+      empty.textContent = searchPage ? (search ? 'No stories match your search. Try another keyword.' : 'Enter a keyword to find stories from Tikpan TV.') : 'New stories are on the way. Explore another category in the meantime.';
       top.append(empty);
     }
-    $('#news-load-more').hidden = shown >= articles.length;
-    $('.feed-label').hidden = !grid.children.length;
+    $('#news-load-more').hidden = offset + shown >= articles.length;
+    if ($('.feed-label')) $('.feed-label').hidden = !grid.children.length;
     document.querySelectorAll('#continent, .topic-section').forEach(section => { section.hidden = category !== 'home' || Boolean(search); });
     bindImages($('#news'));
   }
@@ -95,7 +100,7 @@
       bindImages(mount);
       return;
     }
-    const article = publicArticles().find(item => item.slug === new URLSearchParams(location.search).get('slug'));
+    const article = publicArticles().find(item => [item.slug,item.sourceSlug].includes(new URLSearchParams(location.search).get('slug')));
     if (article?.url) { location.replace(article.url); return; }
     if (!article) {
       document.title = 'Story not found — Tikpan TV';
@@ -244,17 +249,6 @@
   }
   function render() { renderNews(); renderArticle(); renderDesks(); renderAds(); }
   readCategory(); render(); setupCampaign();
-  $('#category-links')?.addEventListener('click', event => {
-    const link = event.target.closest('[data-news-category]');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    category = link.dataset.newsCategory; search = ''; shown = 7;
-    history.pushState(null,'',categoryURL(category)); renderNews();
-    // Keep the selected category visible in the horizontal mobile banner.
-    $('#category-links [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-    $('#news-title').tabIndex = -1;
-    $('#news-title').focus({preventScroll:true});
-  });
   $('#news-load-more')?.addEventListener('click', () => { shown += 6; renderNews(); });
   window.addEventListener('popstate', () => { readCategory(); shown = 7; renderNews(); });
   // HTTP previews use fresh JSON; file:// previews use the generated local bundle.

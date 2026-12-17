@@ -95,3 +95,5 @@
 .page-advertise .advertise-art>p em{font-family:Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.065em}
 .page-advertise .advertise-art>p{color:var(--blue)}
 .page-advertise .advertise-art>p em{font-size:1.2em}
+
+.news-pagination{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0 48px}.news-pagination a{padding:8px 15px;border:1px solid var(--line);font-weight:700}.news-pagination a[aria-current]{background:var(--blue);color:#fff;border-color:var(--blue)}.article-breadcrumb{flex-wrap:wrap}.article-breadcrumb [aria-current]{color:var(--muted)}

@@ -1,5 +1,9 @@
 # Tikpan TV site
 
+The current site uses a white and blue newsroom design. Public pages, category archives and articles now use clean directory URLs. See [SEO.md](SEO.md) for the URL map, redirects, sitemap and migration details, and [sitehoney/README.md](sitehoney/README.md) for portal compatibility. The production build is `node sitehoney/publish.mjs`.
+
+## Earlier implementation notes
+
 The homepage now includes Tikpan Journal between the globe intro and Featured Stories, with ten category links, SiteHoney-managed stories and advertising slots. The menu links to Home, Videos, Tikpan Radio, Advertise, About and the YouTube channel. See [ARTICLES.md](ARTICLES.md) for the article format, advertising configuration and SiteHoney publishing integration. The shared header is `components/site-header.html`; `node scripts/prepare-pages.mjs` prepares all four pages for hosting and excludes draft articles from the published files.
 
 Open `index.html` directly to view the site. The globe texture and geography are packaged as a regular local script so the interactive hero also works from a `file://` page. You can still serve the folder over HTTP when developing or publishing it.

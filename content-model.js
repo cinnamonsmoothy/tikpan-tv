@@ -25,7 +25,7 @@
       if (!Array.isArray(article.categories) || !article.categories.length || article.categories.some(id => !categories.has(id))) throw new Error(`Invalid categories: ${article.slug}`);
       if (article.image?.src && (!safeURL(article.image.src) || !isText(article.image.alt))) throw new Error(`Invalid image: ${article.slug}`);
       if (article.source && (!isText(article.source.name) || !/^https:\/\//i.test(article.source.url) || !safeURL(article.source.url))) throw new Error(`Invalid source: ${article.slug}`);
-      if (article.url && article.url !== `/blog/${article.slug}/`) throw new Error(`Invalid canonical article URL: ${article.slug}`);
+      if (article.url && article.url !== `/stories/${article.slug}/` && article.url !== `/blog/${article.slug}/`) throw new Error(`Invalid canonical article URL: ${article.slug}`);
       if (!Array.isArray(article.body) || !article.body.length) throw new Error(`Missing article body: ${article.slug}`);
       for (const block of article.body) {
         if (['paragraph', 'heading', 'quote'].includes(block.type) && isText(block.text)) continue;

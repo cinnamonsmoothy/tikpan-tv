@@ -34,8 +34,8 @@
     const section = location.hash || (location.search ? '#news' : '#top');
     links.forEach(link => {
       const url = new URL(link.href,location.href);
-      const currentPage = url.pathname === location.pathname || /\/(?:index\.html)?$/.test(url.pathname) && /\/(?:index\.html)?$/.test(location.pathname);
-      const isHome = /\/(?:index\.html)?$/.test(location.pathname);
+      const currentPage = url.pathname === location.pathname || url.pathname === '/news/' && /^(?:\/news\/|\/stories\/)/.test(location.pathname) || /\/(?:index\.html)?$/.test(url.pathname) && /\/(?:index\.html)?$/.test(location.pathname);
+      const isHome = /^\/(?:index\.html)?$/.test(location.pathname);
       const active = currentPage && (isHome ? (url.hash || '#top') === section : true);
       if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
     });
