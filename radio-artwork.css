@@ -1,0 +1,12 @@
+/* Keep the original layered radio mark visible at every screen size. */
+#radio .radio-inner{position:relative;z-index:2}
+#radio .radio-art{display:grid!important;place-items:center;width:100%;min-width:0;height:auto;min-height:380px;visibility:visible;opacity:1;perspective:950px}
+#radio .radio-mark{display:block;position:relative;width:100%;max-width:420px;aspect-ratio:1;height:auto;min-height:0;visibility:visible;opacity:1;transform-style:flat}
+#radio .radio-piece{display:block;visibility:visible;opacity:1;backface-visibility:visible}
+#radio .radio-piece img{display:block;width:100%;height:100%;visibility:visible;opacity:1}
+@media(max-width:600px){#radio .radio-art{min-height:0;grid-row:1;padding-block:20px}#radio .radio-mark{max-width:290px}}
+#radio .radio-art{grid-template-columns:minmax(0,1fr)}
+#radio .radio-mark{width:min(420px,100%);max-width:none;justify-self:center}
+@media(max-width:600px){#radio .radio-mark{width:min(290px,100%)}}
+/* The layer assets are already transparent cutouts; show their complete artwork. */
+#radio .radio-piece img{clip-path:none}
