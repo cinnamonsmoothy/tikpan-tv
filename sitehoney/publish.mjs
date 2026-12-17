@@ -30,7 +30,7 @@ export async function prepareTemplates(){
   const article=shell.replace('<head>','<head>'+extraHead+head).replace(mount,`<div id="article-content" data-sitehoney-rendered="{{articleUrl}}">${body}</div>`).replace('id="article-category-link">Stories','id="article-category-link">News');
   await writeFile(new URL('article.html',path),article);
   const listingHead='<title>News &amp; articles | Tikpan TV</title><meta name="description" content="{{blogDescription}}"><link rel="canonical" href="{{canonical}}"><meta property="og:type" content="website"><meta property="og:title" content="News &amp; articles | Tikpan TV"><meta property="og:description" content="{{blogDescription}}"><meta property="og:url" content="{{canonical}}">';
-  const listingBody='<div id="blog-listing" class="sitehoney-listing"><header class="article-heading"><p class="news-kicker">Tikpan Journal</p><h1>News &amp; articles</h1><p class="article-standfirst">{{blogDescription}}</p></header><div class="news-card-grid">{{cards}}</div></div>';
+  const listingBody='<div id="blog-listing" class="sitehoney-listing"><header class="article-heading"><h1>News &amp; articles</h1><p class="article-standfirst">{{blogDescription}}</p></header><div class="news-card-grid">{{cards}}</div></div>';
   const listing=shell.replace('<head>','<head>'+extraHead+listingHead).replace(mount,listingBody).replace(/href="\{\{articleUrl\}\}#main-content"/,'href="{{blogUrl}}#main-content"');
   await writeFile(new URL('listing.html',path),listing);
   await cp(new URL('./card.html',import.meta.url),new URL('card.html',path));

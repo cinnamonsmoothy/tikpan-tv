@@ -16,3 +16,9 @@
 .article-body img[data-image-align="left"]{float:left;clear:none;width:42%;margin:0.4rem 1.5rem 1rem 0}
 .article-body img[data-image-align="right"]{float:right;clear:none;width:42%;margin:0.4rem 0 1rem 1.5rem}
 @media(max-width:640px){.article-body img[data-image-align]{float:none;clear:both;width:100%;margin:1.5rem 0}}
+
+.article-body h3,.article-body h4{color:var(--ink)}
+.article-body pre{background:var(--pale);color:var(--ink)}
+.sitehoney-listing .empty-state{border-color:var(--line);color:var(--muted)}
+.news-all-stories{color:var(--blue)}
+.story-source{display:none}
