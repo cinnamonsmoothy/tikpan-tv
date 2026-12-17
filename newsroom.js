@@ -3,13 +3,13 @@
   let catalogue = model.validateCatalogue(window.TIKPAN_CONTENT);
   let advertising = window.TIKPAN_ADS;
   let adsense = window.TIKPAN_ADSENSE;
-  let category = 'home', shown = 7;
+  let category = 'home', shown = 7, search = '';
   const $ = selector => document.querySelector(selector);
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const dateLabel = date => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(date));
   const label = id => catalogue.categories.find(item => item.id === id)?.label || 'Stories';
   const categoryURL = id => `index.html${id === 'home' ? '' : `?category=${encodeURIComponent(id)}`}#news`;
-  const articleURL = article => article.url || `/blog/${encodeURIComponent(article.slug)}/`;
+  const articleURL = article => article.url || `article.html?slug=${encodeURIComponent(article.slug)}`;
   const publicArticles = () => model.publishedArticles(catalogue);
 
   function picture(article, eager = false) {
@@ -18,7 +18,7 @@
     return `<div class="story-image">${fallback}${src ? `<img class="story-photo" src="${escape(src)}" alt="${escape(article.image.alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : ''}</div>`;
   }
   function bindImages(root) {
-    root.querySelectorAll('.story-photo, .article-cover').forEach(image => {
+    root.querySelectorAll('.story-photo').forEach(image => {
       const hide = () => { image.hidden = true; };
       image.addEventListener('error', hide, {once:true});
       if (image.complete && !image.naturalWidth) hide();
@@ -31,25 +31,28 @@
   function card(article, variant = '') {
     const item = document.createElement('article');
     item.className = `story-card ${variant}`;
-    item.innerHTML = `<a class="story-card-link" href="${articleURL(article)}">${picture(article)}<div class="story-card-copy">${metadata(article)}<h3>${escape(article.title)}</h3>${variant === 'story-card--compact' ? '' : `<p>${escape(article.excerpt)}</p>`}<span class="story-source">${escape(article.source?.name || article.author)}</span></div></a>`;
+    item.innerHTML = `<a class="story-card-link" href="${articleURL(article)}">${picture(article, variant === 'story-card--lead')}<div class="story-card-copy">${metadata(article)}<h3>${escape(article.title)}</h3>${variant === 'story-card--compact' ? '' : `<p>${escape(article.excerpt)}</p>`}</div></a>`;
     return item;
   }
   function renderCategories() {
     const links = $('#category-links');
     if (!links) return;
-    links.innerHTML = [{id:'home',label:'Home'}, ...catalogue.categories].map(item => `<a href="${categoryURL(item.id)}" data-news-category="${item.id}"${item.id === category ? ' aria-current="page"' : ''}>${escape(item.label)}</a>`).join('');
+    links.innerHTML = [{id:'home',label:'Top stories'}, ...catalogue.categories].map(item => `<a href="${categoryURL(item.id)}" data-news-category="${item.id}"${item.id === category ? ' aria-current="page"' : ''}>${escape(item.label)}</a>`).join('');
   }
   function readCategory() {
-    const requested = new URLSearchParams(location.search).get('category') || 'home';
+    const params = new URLSearchParams(location.search);
+    search = (params.get('q') || '').trim().slice(0, 200);
+    const requested = params.get('category') || 'home';
     category = catalogue.categories.some(item => item.id === requested) ? requested : 'home';
   }
   function renderNews() {
     const top = $('#news-top'), grid = $('#news-grid');
     if (!top || !grid) return;
     renderCategories();
-    $('#news-title').innerHTML = category === 'home' ? 'The wider <em>view.</em>' : escape(label(category));
-    $('#news-description').textContent = category === 'home' ? 'News, ideas and perspectives. From Ghana. Across Africa. Around the world.' : `Stories and perspectives in ${label(category).toLowerCase()}.`;
-    const articles = publicArticles().filter(article => category === 'home' || article.categories.includes(category));
+    $('#news-title').textContent = search ? 'Search results' : category === 'home' ? 'Top stories' : label(category);
+    if ($('#story-search')) $('#story-search').value = search;
+    $('#news-description').textContent = search ? `Stories matching “${search}”` : category === 'home' ? 'A closer look at Africa. A wider view of the world.' : `The latest in ${label(category).toLowerCase()}. An African perspective.`;
+    const articles = publicArticles().filter(article => (category === 'home' || article.categories.includes(category)) && (!search || `${article.title} ${article.excerpt} ${article.body.map(block => block.text || block.items?.join(' ') || '').join(' ')}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())));
     if (category === 'home') articles.sort((a,b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
     const visible = articles.slice(0, shown);
     top.replaceChildren(); grid.replaceChildren();
@@ -64,10 +67,12 @@
     } else {
       const empty = document.createElement('p');
       empty.className = 'news-empty';
-      empty.textContent = 'New stories are on the way. Explore another category in the meantime.';
+      empty.textContent = search ? 'No stories match your search. Try a different word or browse a category.' : 'New stories are on the way. Explore another category in the meantime.';
       top.append(empty);
     }
     $('#news-load-more').hidden = shown >= articles.length;
+    $('.feed-label').hidden = !grid.children.length;
+    document.querySelectorAll('#continent, .topic-section').forEach(section => { section.hidden = category !== 'home' || Boolean(search); });
     bindImages($('#news'));
   }
 
@@ -105,7 +110,7 @@
     categoryLink.href = categoryURL(article.categories[0]);
     const readTime = Math.max(1, Math.ceil(article.body.map(block => block.text || block.items?.join(' ') || '').join(' ').split(/\s+/).length / 220));
     const sourceURL = model.safeURL(article.source?.url);
-    mount.innerHTML = `<article><header class="article-heading"><div class="article-categories">${article.categories.map(id => `<a href="${categoryURL(id)}">${escape(label(id))}</a>`).join('')}</div><h1>${escape(article.title)}</h1><p class="article-standfirst">${escape(article.excerpt)}</p><div class="article-byline"><span>${escape(article.author)}</span><time datetime="${escape(article.publishedAt)}">${dateLabel(article.publishedAt)}</time><span>${readTime} min read</span></div></header><div class="article-layout"><div class="article-main"><figure class="article-figure">${picture(article,true)}${article.image?.credit ? `<figcaption>${escape(article.image.credit)}</figcaption>` : ''}</figure>${article.contentType === 'digest' && sourceURL ? `<div class="article-source-note">A short digest of reporting by <a href="${escape(sourceURL)}" target="_blank" rel="noopener noreferrer">${escape(article.source.name)}</a>${article.source.author ? ` · Original reporting: ${escape(article.source.author)}` : ''}.</div>` : ''}<div class="article-body" id="article-body"></div>${sourceURL ? `<div class="article-original"><p>For the complete original report</p><a class="globe-text-link" href="${escape(sourceURL)}" target="_blank" rel="noopener noreferrer">Read on ${escape(article.source.name)}</a></div>` : ''}<div class="article-share"><button class="outline-button" type="button" id="copy-article">Copy story link</button><a href="mailto:?subject=${encodeURIComponent(article.title)}&body=${encodeURIComponent(location.href)}">Share by email</a><span id="share-status" role="status"></span></div></div><aside class="article-sidebar"><div class="ad-slot ad-slot--rectangle" data-ad-slot="article-sidebar" aria-label="Advertisement"></div><div class="article-sidebar-note"><p class="news-kicker">Stories without borders</p><h2>Watch.<br>Listen.<br><em>Stay connected.</em></h2><a href="index.html#featured">Watch Tikpan TV videos</a><a href="index.html#radio">Discover Tikpan Radio</a></div></aside></div></article>`;
+    mount.innerHTML = `<article><header class="article-heading"><div class="article-categories">${article.categories.map(id => `<a href="${categoryURL(id)}">${escape(label(id))}</a>`).join('')}</div><h1>${escape(article.title)}</h1><p class="article-standfirst">${escape(article.excerpt)}</p><div class="article-byline"><span>${escape(article.author)}</span><time datetime="${escape(article.publishedAt)}">${dateLabel(article.publishedAt)}</time><span>${readTime} min read</span></div></header><div class="article-layout"><div class="article-main"><figure class="article-figure">${picture(article,true)}${article.image?.credit ? `<figcaption>${escape(article.image.credit)}</figcaption>` : ''}</figure>${article.contentType === 'digest' && sourceURL ? `<div class="article-source-note">A short digest of reporting by <a href="${escape(sourceURL)}" target="_blank" rel="noopener noreferrer">${escape(article.source.name)}</a>${article.source.author ? ` · Original reporting: ${escape(article.source.author)}` : ''}.</div>` : ''}<div class="article-body" id="article-body"></div>${sourceURL ? `<div class="article-original"><p>For the complete original report</p><a class="globe-text-link" href="${escape(sourceURL)}" target="_blank" rel="noopener noreferrer">Read on ${escape(article.source.name)}</a></div>` : ''}<div class="article-share"><button class="outline-button" type="button" id="copy-article">Copy story link</button><a href="mailto:?subject=${encodeURIComponent(article.title)}&body=${encodeURIComponent(location.href)}">Share by email</a><span id="share-status" role="status"></span></div></div><aside class="article-sidebar"><div class="article-sidebar-note"><p class="news-kicker">Stories without borders</p><h2>Watch.<br>Listen.<br><em>Stay connected.</em></h2><a href="index.html#featured">Watch Tikpan TV videos</a><a href="index.html#radio">Discover Tikpan Radio</a></div></aside></div><div class="ad-slot ad-slot--wide" data-ad-slot="article-sidebar" aria-label="Advertisement"></div></article>`;
     const body = $('#article-body');
     article.body.forEach((block, index) => {
       const element = document.createElement(({paragraph:'p',heading:'h2',quote:'blockquote',list:'ul'})[block.type]);
@@ -117,7 +122,7 @@
         slot.className = 'ad-slot ad-slot--wide ad-slot--in-story';
         slot.dataset.adSlot = 'article-inline';
         slot.setAttribute('aria-label','Advertisement');
-        body.append(slot);
+        mount.querySelector('.article-layout').append(slot);
       }
     });
     $('#copy-article').addEventListener('click', async () => {
@@ -202,13 +207,48 @@
     });
   }
 
-  function render() { renderNews(); renderArticle(); renderAds(); }
+  function renderDesks() {
+    const articles = publicArticles();
+    const latest = $('#latest-headlines');
+    if (latest) {
+      latest.innerHTML = articles.slice(0,4).map(article => `<a class="latest-item" href="${articleURL(article)}">${picture(article)}<div class="latest-copy"><h3>${escape(article.title)}</h3><time datetime="${escape(article.publishedAt)}">${escape(label(article.categories[0]))} · ${dateLabel(article.publishedAt)}</time></div></a>`).join('');
+    }
+    if (latest) bindImages(latest);
+    const continent = $('#continent-grid');
+    if (continent) {
+      continent.replaceChildren(...articles.filter(article => article.categories.includes('africa')).slice(0,3).map(article => card(article)));
+      $('#continent').hidden = !continent.children.length || category !== 'home' || Boolean(search);
+      bindImages(continent);
+    }
+    const topics = $('#topic-grid');
+    if (topics) {
+      topics.replaceChildren();
+      ['business','politics','sports','entertainment'].forEach(id => {
+        const stories = articles.filter(article => article.categories.includes(id)).slice(0,3);
+        if (!stories.length) return;
+        const desk = document.createElement('section');
+        desk.className = 'topic-desk';
+        const heading = document.createElement('div'); heading.className = 'topic-desk-heading';
+        heading.innerHTML = `<h3><a href="${categoryURL(id)}">${escape(label(id))}</a></h3>`;
+        desk.append(heading, card(stories[0], 'topic-lead'));
+        stories.slice(1).forEach(article => {
+          const link = document.createElement('a'); link.href = articleURL(article); link.className = 'topic-text';
+          link.innerHTML = `${picture(article)}<div class="topic-text-copy"><div class="story-meta"><span>${escape(label(id))}</span></div><h4>${escape(article.title)}</h4></div>`;
+          desk.append(link);
+        });
+        topics.append(desk);
+      });
+      bindImages(topics);
+      $('.topic-section').hidden = !topics.children.length || category !== 'home' || Boolean(search);
+    }
+  }
+  function render() { renderNews(); renderArticle(); renderDesks(); renderAds(); }
   readCategory(); render(); setupCampaign();
   $('#category-links')?.addEventListener('click', event => {
     const link = event.target.closest('[data-news-category]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    category = link.dataset.newsCategory; shown = 7;
+    category = link.dataset.newsCategory; search = ''; shown = 7;
     history.pushState(null,'',categoryURL(category)); renderNews();
     // Keep the selected category visible in the horizontal mobile banner.
     $('#category-links [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});

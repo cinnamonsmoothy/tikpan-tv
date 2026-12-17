@@ -1,0 +1,45 @@
+/* A scroll-led approach to Africa, through daylight, into the editorial page. */
+.about-cinematic{position:relative;height:390svh;background:white}
+.about-cinematic .about-hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;--journey-copy:1;--journey-copy-y:0px;--journey-globe:1;--journey-sky:0;--journey-title:0;--journey-title-y:30px;--journey-white:0;--journey-orbit:1;--cloud-y:0px;--cloud-scale:1.14}
+.about-cinematic .about-hero-inner{position:relative;height:calc(100% - 65px);min-height:0;align-items:center;z-index:1}
+.about-cinematic .about-hero-copy{opacity:var(--journey-copy);transform:translateY(var(--journey-copy-y));padding-block:35px;z-index:2;pointer-events:var(--copy-events,auto)}
+.about-cinematic .about-world{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;max-width:none;margin:0;z-index:1;pointer-events:none}
+.about-cinematic .about-globe-stage{position:fixed;inset:0;width:100%;height:100%;opacity:var(--journey-globe);pointer-events:auto;touch-action:pan-y}
+/* The stage is bounded by the sticky scene, rather than the browser window. */
+.about-cinematic .about-world{position:static}
+.about-cinematic .about-globe-stage{position:absolute;inset:0;height:calc(100svh - 0px)}
+.about-cinematic .about-hero-inner{position:static}
+.about-cinematic .world-orbit{width:min(48vw,68svh);height:auto;aspect-ratio:1;inset:auto;left:74.5%;top:49%;transform:translate(-50%,-50%);opacity:var(--journey-orbit)}
+.about-cinematic .orbit-two{width:min(54vw,76svh);opacity:calc(var(--journey-orbit)*.5)}
+.about-cinematic .about-hero-bottom{position:absolute;z-index:2;bottom:0;left:50%;transform:translateX(-50%);opacity:var(--journey-copy)}
+.about-daylight{position:absolute;inset:0;z-index:3;opacity:var(--journey-sky);pointer-events:none;overflow:hidden;background:#dceffa}
+.daylight-photo{position:absolute;inset:-8%;background:url('assets/about-daytime-sky.jpg') center 44%/cover no-repeat;filter:brightness(1.12) saturate(.72);transform:translate3d(0,var(--cloud-y),0) scale(var(--cloud-scale));will-change:transform}
+.daylight-haze{position:absolute;inset:0;background:linear-gradient(180deg,#f4fbff65,#f5fbff9c 48%,#f9fdff75)}
+.about-sky-title{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:var(--journey-title);transform:translateY(var(--journey-title-y));pointer-events:none;color:var(--navy)}
+.about-sky-title>img{width:clamp(160px,17vw,235px);height:auto;margin-bottom:25px}
+.sky-title-rule{display:block;width:70px;height:2px;background:var(--blue);margin-bottom:34px}
+.about-sky-title h2{font:400 clamp(68px,9.4vw,142px)/.95 var(--serif);letter-spacing:-.065em}
+.about-sky-title h2 em{color:var(--blue);font-weight:400}
+.about-whiteout{position:absolute;inset:0;z-index:5;background:white;opacity:var(--journey-white);pointer-events:none}
+.about-cinematic+.about-story-section{position:relative;z-index:6;background:white;margin-top:-30svh;padding-top:65px}
+@media(max-width:800px){.about-cinematic{height:350svh}.about-cinematic .about-hero{min-height:560px}.about-cinematic .about-hero h1{font-size:clamp(54px,8vw,76px)}.about-cinematic .about-hero-copy{max-width:52%;grid-column:1/-1}.about-cinematic .about-hero-description{font-size:18px}.about-sky-title h2{font-size:clamp(65px,10vw,100px)}}
+@media(max-width:600px){.about-cinematic{height:340svh}.about-cinematic .about-hero{min-height:680px}.about-cinematic .about-hero-inner{height:100%;display:block}.about-cinematic .about-hero-copy{max-width:none;width:100%;padding:28px 0 0}.about-cinematic .about-hero h1{font-size:clamp(46px,12vw,67px);line-height:.98;margin:17px 0 18px}.about-cinematic .about-label{font-size:12px}.about-cinematic .about-hero-description{font-size:17px;line-height:1.45;max-width:330px}.about-cinematic .about-intro-link{margin-top:17px;font-size:15px}.about-cinematic .world-orbit{left:50%;top:73.5%;width:86vw}.about-cinematic .orbit-two{width:96vw}.about-cinematic .about-hero-bottom{display:none}.about-sky-title{padding:20px}.about-sky-title>img{width:160px;margin-bottom:24px}.sky-title-rule{margin-bottom:28px;width:55px}.about-sky-title h2{font-size:clamp(54px,14.5vw,83px)}.about-cinematic+.about-story-section{margin-top:-25svh;padding-top:45px}}
+@media(prefers-reduced-motion:reduce){.about-cinematic{height:auto}.about-cinematic .about-hero{position:relative;height:100svh}.about-daylight,.about-sky-title,.about-whiteout{display:none}.about-cinematic+.about-story-section{margin-top:0}.about-cinematic .about-hero-copy{opacity:1;transform:none}.about-cinematic .about-globe-stage{opacity:1}}
+
+/* Let the editorial section rise directly over the disappearing sky. */
+.about-cinematic+.about-story-section{background:transparent}
+.about-whiteout{opacity:1;background:linear-gradient(180deg,rgba(255,255,255,var(--journey-white)) 0%,rgba(255,255,255,clamp(0,calc(var(--journey-white)*1.5),1)) 100%)}
+
+/* Begin the pinned scene at page entry, with the header laid over its top edge. */
+.page-about>.site-header{position:absolute;inset:0 0 auto;z-index:20;background:white}
+@media(max-width:600px){.about-cinematic .about-hero-copy{padding-top:calc(var(--about-header-height,218px) + 28px)}.about-cinematic .world-orbit{top:90%;width:75vw}.about-cinematic .orbit-two{width:84vw}}
+
+/* Reserve space beneath the overlaid header before the opening content. */
+.about-cinematic .about-hero-inner{padding-top:calc(var(--about-header-height,113px) + 40px);padding-bottom:40px}
+.about-cinematic .about-hero-copy{padding-block:0}
+@media(max-width:600px){.about-cinematic .about-hero-inner{padding-block:0}.about-cinematic .about-hero-copy{padding-top:calc(var(--about-header-height,218px) + 44px)}}
+@media(min-width:701px) and (max-height:800px){.about-cinematic .about-hero h1{font-size:clamp(64px,6.6vw,88px)}}
+
+/* The orbital outlines share the globe's actual resting centre and size. */
+.about-cinematic .world-orbit{top:var(--opening-globe-y,55%);width:calc(var(--opening-globe-radius,250px)*2.2)}
+.about-cinematic .orbit-two{width:calc(var(--opening-globe-radius,250px)*2.45)}
