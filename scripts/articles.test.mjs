@@ -48,10 +48,10 @@ test('prepared website contains the public bundle, four pages and no draft stori
   const publicData = JSON.parse(await readFile(new URL('../_site/articles.json', import.meta.url), 'utf8'));
   validateCatalogue(publicData);
   assert.ok(publicData.articles.every(article => article.status === 'published' && Date.parse(article.publishedAt) <= Date.now()));
-  for (const page of ['index.html','about.html','advertise.html','article.html']) {
+  for (const page of ['index.html','about/index.html','advertise/index.html','contact/index.html']) {
     const html = await readFile(new URL(`../_site/${page}`, import.meta.url), 'utf8');
     assert.ok(html.includes('articles-data.js'));
-    assert.ok(html.includes('href="advertise.html"'));
+    assert.ok(html.includes('href="/advertise/"'));
     assert.ok(!html.includes('{{'));
   }
 });

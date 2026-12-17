@@ -14,7 +14,7 @@ test('only portal publications populate the existing news model, under News',()=
   assert.equal(source.articles.length,0);
   const catalogue=toCatalogue([fixture],source.categories);
   assert.deepEqual(catalogue.articles[0].categories,['news']);
-  assert.equal(catalogue.articles[0].url,'/blog/integration-verification/');
+  assert.equal(catalogue.articles[0].url,'/stories/integration-verification/');
   assert.equal(catalogue.articles[0].author,'Tikpan TV');
   assert.throws(()=>toCatalogue([{...fixture,status:'draft'}],source.categories),/Only SiteHoney published/);
   assert.deepEqual(toCatalogue([],source.categories).articles,[]);
@@ -61,3 +61,6 @@ test('image layouts survive sanitisation without allowing injected CSS or attrib
   }
   assert.match(clean('<img src="https://example.com/x.png" data-image-align="evil">'),/data-image-align="full"/);
 });
+
+// The production build must preserve clean routes and legacy article destinations.
+import './architecture.test.mjs';

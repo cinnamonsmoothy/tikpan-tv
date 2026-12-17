@@ -4,13 +4,14 @@ import { resolve } from 'node:path';
 import { build, fetchPosts, render, escape, validateConfig } from './build.mjs';
 import { preparePages } from '../scripts/prepare-pages.mjs';
 import '../content-model.js';
+import {articleRoute,publishArchitecture} from './architecture.mjs';
 
 const root=new URL('../',import.meta.url),packageDir=fileURLToPath(new URL('./',import.meta.url));
 export function toCatalogue(posts,categories){
   if(posts.some(post=>post.status!=='published'))throw new Error('Only SiteHoney published articles can enter the public catalogue.');
   const catalogue={schemaVersion:1,categories,articles:posts.map(p=>({
-    id:p.id,slug:p.slug,title:p.title,categories:['news'],status:'published',publishedAt:p.publishedAt,updatedAt:p.updatedAt,featured:false,author:p.author||'Tikpan TV',excerpt:p.excerpt||p.seoDescription||p.title,
-    contentType:'article',url:`/blog/${p.slug}/`,
+    id:p.id,slug:articleRoute(p).slug,sourceSlug:p.slug,title:p.title,categories:['news'],status:'published',publishedAt:p.publishedAt,updatedAt:p.updatedAt,featured:false,author:p.author||'Tikpan TV',excerpt:p.excerpt||p.seoDescription||p.title,
+    contentType:'article',url:articleRoute(p).path,
     // The catalogue powers cards only. Complete sanitised content is in canonical HTML pages.
     body:[{type:'paragraph',text:p.excerpt||p.title}],
     ...(p.cover?{image:{src:p.cover,alt:p.coverAlt||p.title}}:{}),
@@ -64,6 +65,7 @@ export async function publishWebsite({posts}={}){
   // Legacy query-string URLs are an entry point only, never an indexable article shell.
   const legacy=new URL('article.html',new URL('_site/',root));
   await writeFile(legacy,(await readFile(legacy,'utf8')).replace('<head>','<head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://tikpan.tv/blog/">'));
+  await publishArchitecture({output,posts,catalogue,origin:config.origin});
   console.log(`Tikpan TV: ${posts.length} SiteHoney articles published as complete HTML; homepage and video catalogue preserved.`);
   return {posts,catalogue};
 }
