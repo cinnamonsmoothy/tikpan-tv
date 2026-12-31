@@ -44,6 +44,9 @@
 .about-redesign .about-story-section .about-section-heading>.about-world-caption{font-size:25px;line-height:1.4}
 @media(max-width:700px){
   .about-redesign .about-section-heading{display:block;text-align:center}
+ .about-redesign .about-story-text,.about-redesign .together-copy,.about-redesign .purpose-editorial article,.about-redesign .coverage-visual>p:not(.about-label){text-align:center}
+ .about-redesign .together-line,.about-redesign .together-copy>p,.about-redesign .purpose-editorial article p,.about-redesign .coverage-visual>p:not(.about-label){margin-inline:auto}
+ .about-redesign .coverage-editorial .coverage-items article{justify-content:center}
   .about-story-section .about-section-heading>.about-world-caption{display:none}
   .about-redesign .together-layout,.about-redesign .about-story-layout,.about-redesign .purpose-editorial,.about-redesign .about-coverage{grid-template-columns:1fr}
   .about-redesign .together-layout h2,.about-redesign .coverage-visual h2,.about-redesign .about-closing h2,.about-redesign .purpose-editorial h3{text-align:center}
@@ -56,14 +59,33 @@
   .about-values-grid h3{font:700 25px/1.2 var(--serif)}
 }
 
-/* Centre the introduction and give the platform buttons room to breathe. */
-.about-redesign .about-story-text{text-align:center}
-.about-redesign .about-story-text .about-platforms{justify-content:center;margin-block:38px;padding-block:8px}
+/* Give the platform buttons breathing room at every screen size. */
+.about-redesign .about-story-text .about-platforms{margin-block:38px;padding-block:8px}
+.about-redesign .about-purpose .about-section-heading{text-align:center}
+.about-redesign .purpose-editorial article{border-top:0}
+.about-redesign .coverage-editorial .coverage-items{display:grid;grid-template-rows:repeat(4,1fr);flex:1;min-width:0}
+.about-redesign .coverage-editorial .coverage-items article{display:flex;align-items:center;padding-block:22px}
 
-/* Keep the supporting About copy aligned with the centred introduction. */
-.about-redesign .together-copy{text-align:center}
-.about-redesign .together-copy .together-line{margin-inline:auto}
-.about-redesign .together-copy>p{margin-inline:auto}
+/* Mobile section headings and short editorial blocks share a centred axis. */
+@media(max-width:800px){
+ .about-redesign .about-section-heading{display:block;text-align:center}
+ .about-redesign .about-story-text,.about-redesign .together-copy,.about-redesign .purpose-editorial article,.about-redesign .coverage-visual>p:not(.about-label){text-align:center}
+ .about-redesign .together-line,.about-redesign .together-copy>p,.about-redesign .purpose-editorial article p,.about-redesign .coverage-visual>p:not(.about-label){margin-inline:auto}
+ .about-redesign .coverage-editorial .coverage-items article{justify-content:center}
+ .about-story-section .about-section-heading>.about-world-caption{display:none}
+ .about-redesign .together-layout,.about-redesign .about-story-layout,.about-redesign .purpose-editorial,.about-redesign .about-coverage{grid-template-columns:1fr}
+ .about-redesign .together-layout h2,.about-redesign .coverage-visual h2,.about-redesign .about-closing h2{text-align:center}
+ .about-redesign .about-values-grid article,.about-redesign .coverage-editorial article{text-align:center}
+ .about-redesign .about-values-grid p{margin-inline:auto;max-width:430px}
+ .about-redesign .about-platforms{justify-content:center}
+ .about-redesign .coverage-editorial>.solid-button{align-self:center}
+ .about-redesign .about-closing-bottom{flex-direction:column;align-items:center;text-align:center}
+}
+
 .about-redesign .purpose-editorial article{text-align:center}
 .about-redesign .purpose-editorial article p{margin-inline:auto}
-.about-redesign .coverage-visual>p:not(.about-label){text-align:center;margin-inline:auto}
+@media(min-width:801px){
+ .about-redesign .about-story-text{text-align:right}
+ .about-redesign .about-story-text .about-platforms{justify-content:flex-end}
+}
+.about-redesign .about-story-text>.about-lead{margin-bottom:34px}
