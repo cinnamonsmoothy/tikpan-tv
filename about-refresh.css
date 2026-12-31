@@ -31,3 +31,39 @@
 
 .about-story-section .about-section-heading>.about-world-caption{font-family:var(--serif);font-size:20px;font-style:italic;font-weight:700;color:#000;line-height:1.5}
 .about-redesign .about-values .about-section-heading{grid-template-columns:1fr}
+
+/* Clear hierarchy and the shared TV/radio button treatments. */
+.about-story-text .about-lead strong{font-weight:700}
+.about-platforms{border:0;padding:0;gap:16px;flex-wrap:wrap;align-items:center}
+.about-redesign .about-arrow-button:before{clip-path:polygon(0 0,calc(100% - 1.4rem) 0,100% 50%,calc(100% - 1.4rem) 100%,0 100%)}
+.about-redesign .purpose-editorial article{display:block}
+.about-values-grid h3{font:700 26px/1.2 var(--serif);letter-spacing:-.025em}
+.about-redesign .coverage-editorial{padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.about-redesign .coverage-editorial article{display:block;padding-block:18px}
+.about-redesign .coverage-editorial>.solid-button{align-self:flex-start;margin:0}
+.about-redesign .about-story-section .about-section-heading>.about-world-caption{font-size:25px;line-height:1.4}
+@media(max-width:700px){
+  .about-redesign .about-section-heading{display:block;text-align:center}
+  .about-story-section .about-section-heading>.about-world-caption{display:none}
+  .about-redesign .together-layout,.about-redesign .about-story-layout,.about-redesign .purpose-editorial,.about-redesign .about-coverage{grid-template-columns:1fr}
+  .about-redesign .together-layout h2,.about-redesign .coverage-visual h2,.about-redesign .about-closing h2,.about-redesign .purpose-editorial h3{text-align:center}
+  .about-redesign .purpose-editorial .about-label{text-align:center}
+  .about-redesign .about-platforms{justify-content:center}
+  .about-redesign .about-closing-bottom{flex-direction:column;align-items:center;text-align:center}
+  .about-redesign .coverage-editorial>.solid-button{align-self:center;margin-top:8px}
+  .about-redesign .coverage-editorial{gap:0}
+  .about-redesign .coverage-editorial article{padding-block:22px}
+  .about-values-grid h3{font:700 25px/1.2 var(--serif)}
+}
+
+/* Centre the introduction and give the platform buttons room to breathe. */
+.about-redesign .about-story-text{text-align:center}
+.about-redesign .about-story-text .about-platforms{justify-content:center;margin-block:38px;padding-block:8px}
+
+/* Keep the supporting About copy aligned with the centred introduction. */
+.about-redesign .together-copy{text-align:center}
+.about-redesign .together-copy .together-line{margin-inline:auto}
+.about-redesign .together-copy>p{margin-inline:auto}
+.about-redesign .purpose-editorial article{text-align:center}
+.about-redesign .purpose-editorial article p{margin-inline:auto}
+.about-redesign .coverage-visual>p:not(.about-label){text-align:center;margin-inline:auto}

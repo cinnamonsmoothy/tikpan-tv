@@ -43,3 +43,13 @@
 /* The orbital outlines share the globe's actual resting centre and size. */
 .about-cinematic .world-orbit{top:var(--opening-globe-y,55%);width:calc(var(--opening-globe-radius,250px)*2.2)}
 .about-cinematic .orbit-two{width:calc(var(--opening-globe-radius,250px)*2.45)}
+
+/* The mobile opening fits the copy and globe together inside the first scene. */
+@media(max-width:700px){
+  .about-cinematic .about-hero{height:100svh;min-height:620px}
+  .about-cinematic .about-hero-inner{display:block;height:100%;padding:0}
+  .about-cinematic .about-hero-copy{max-width:none;width:100%;padding:calc(var(--about-header-height,88px) + 22px) 0 0;text-align:center}
+  .about-cinematic .about-hero h1{font-size:clamp(40px,10vw,58px);line-height:1.02;margin:0 0 16px}
+  .about-cinematic .about-hero-description{font-size:17px;line-height:1.45;max-width:380px;margin-inline:auto}
+  .about-cinematic .about-hero-cta{display:none}
+}

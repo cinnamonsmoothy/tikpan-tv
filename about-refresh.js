@@ -7,7 +7,7 @@
     const load=()=>{
       if(loaded)return;loaded=true;
       const data=document.createElement('script');data.src='assets/globe/globe-data.js';
-      data.onload=()=>{const world=document.createElement('script');world.src='assets/globe/world-countries.js';world.onload=()=>{const renderer=document.createElement('script');renderer.src='globe-light.js?v=12';document.head.append(renderer);};document.head.append(world);};
+      data.onload=()=>{const world=document.createElement('script');world.src='assets/globe/world-countries.js';world.onload=()=>{const renderer=document.createElement('script');renderer.src='globe-light.js?v=13';document.head.append(renderer);};document.head.append(world);};
       document.head.append(data);
     };
     if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)){load();observer.disconnect();}},{rootMargin:'300px'});observer.observe(stage);}else load();
