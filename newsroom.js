@@ -197,15 +197,9 @@
     form.addEventListener('submit', event => {
       event.preventDefault();
       location.href = `mailto:${email}?subject=${encodeURIComponent(`Advertising enquiry — ${new FormData(form).get('brand')}`)}&body=${encodeURIComponent(brief())}`;
-      $('#campaign-status').textContent = 'Your email draft is ready to open. If your email app doesn’t open, download the brief and send it to '+email+'.';
+      $('#campaign-status').textContent = 'Your email draft is ready to open. If your email app doesn’t open, email your campaign details to '+email+'.';
     });
-    $('#campaign-download').addEventListener('click', () => {
-      if (!form.reportValidity()) return;
-      const url = URL.createObjectURL(new Blob([brief()], {type:'text/plain;charset=utf-8'}));
-      const link = document.createElement('a'); link.href = url; link.download = 'tikpan-tv-campaign-brief.txt'; link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      $('#campaign-status').textContent = `Brief downloaded. Email it to ${email} when you’re ready.`;
-    });
+
   }
 
   function renderDesks() {
@@ -234,7 +228,7 @@
         desk.append(heading, card(stories[0], 'topic-lead'));
         stories.slice(1).forEach(article => {
           const link = document.createElement('a'); link.href = articleURL(article); link.className = 'topic-text';
-          link.innerHTML = `${picture(article)}<div class="topic-text-copy"><div class="story-meta"><span>${escape(label(id))}</span></div><h4>${escape(article.title)}</h4></div>`;
+          link.innerHTML = `${picture(article)}<div class="topic-text-copy">${metadata(article)}<h4>${escape(article.title)}</h4></div>`;
           desk.append(link);
         });
         topics.append(desk);
