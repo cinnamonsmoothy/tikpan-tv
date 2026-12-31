@@ -54,9 +54,8 @@
     if (!top || !grid) return;
     renderCategories();
     const searchPage = location.pathname === '/search/';
-    $('#news-title').textContent = searchPage && !search ? 'Search stories' : search ? 'Search results' : category === 'home' ? 'Top stories' : label(category) + (page > 1 ? ` — Page ${page}` : '');
+    $('#news-title').textContent = searchPage && !search ? 'Search stories' : search ? 'Search results' : category === 'home' ? 'Top stories' : label(category) + (page > 1 ? ` - Page ${page}` : '');
     if ($('#story-search')) $('#story-search').value = search;
-    $('#news-description').textContent = search ? `Stories matching “${search}”` : category === 'home' ? 'A closer look at Africa. A wider view of the world.' : `The latest in ${label(category).toLowerCase()}. An African perspective.`;
     const articles = publicArticles().filter(article => (!searchPage || Boolean(search)) && (category === 'home' || article.categories.includes(category)) && (!search || `${article.title} ${article.excerpt} ${article.body.map(block => block.text || block.items?.join(' ') || '').join(' ')}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())));
     if (category === 'home') articles.sort((a,b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
     const visible = articles.slice(offset, offset + shown);

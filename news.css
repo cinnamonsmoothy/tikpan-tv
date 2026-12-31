@@ -97,3 +97,9 @@
 .page-advertise .advertise-art>p em{font-size:1.2em}
 
 .news-pagination{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0 48px}.news-pagination a{padding:8px 15px;border:1px solid var(--line);font-weight:700}.news-pagination a[aria-current]{background:var(--blue);color:#fff;border-color:var(--blue)}.article-breadcrumb{flex-wrap:wrap}.article-breadcrumb [aria-current]{color:var(--muted)}
+
+/* A single swipeable row keeps categories within the mobile viewport. */
+@media(max-width:800px){
+  .category-banner .category-links{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:0;padding:0;min-height:48px;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:12px}
+  .category-banner .category-links>a{flex:0 0 auto;white-space:nowrap;min-height:48px;padding:13px 16px;font-size:15px;line-height:1.4}
+}
