@@ -24,7 +24,7 @@ export async function publishArchitecture({output,posts,catalogue,origin}){
   const aliases=new Map([['/about.html','/about/'],['/advertise.html','/advertise/'],['/contact.html','/contact/'],['/blog/','/news/']]);
   const destinations=new Set();
   for(const p of posts){const r=articleRoute(p);if(destinations.has(r.path))throw new Error('Canonical article slug collision: '+r.slug);destinations.add(r.path);for(const alias of r.aliases){aliases.set(`/blog/${alias}/`,r.path);if(alias!==r.slug)aliases.set(`/stories/${alias}/`,r.path);}}
-  const rewrite=(html,current='/')=>html.replace(/\b(href|action)="([^"]*)"/g,(all,attr,value)=>{
+  const rewrite=(html,current='/')=>html.replaceAll('newsroom.js?v=routes-32','newsroom.js?v=routes-33').replace(/\b(href|action)="([^"]*)"/g,(all,attr,value)=>{
     const decoded=value.replace(/&amp;/g,'&');if(!decoded||/^(?:mailto:|tel:|javascript:|data:)/i.test(decoded))return all;
     let u;try{u=new URL(decoded,origin+'/');}catch{return all;}if(u.origin!==origin)return all;
     let path=u.pathname;
