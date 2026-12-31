@@ -350,6 +350,13 @@
   // Keep one Africa-facing bitmap for the zoom; only its compositor transform changes.
   const freezeAt = .34;
   let still = null;
+  function mobileOpeningGlobe(sceneHeight,sceneWidth){
+    const copy=stage.closest('.about-hero')?.querySelector('.about-hero-copy');
+    const copyBottom=copy?copy.offsetTop+copy.offsetHeight:sceneHeight*.42;
+    const radius=Math.min(sceneHeight*.15,sceneWidth*.32);
+    return {radius,y:Math.min(sceneHeight-radius-90,copyBottom+radius+32)};
+  }
+
   function render(now) {
     if (!texture || (!coverageMode && window.innerWidth <= 700)) return;
     const p = progress();
@@ -367,10 +374,11 @@
       const headerHeight=document.querySelector('.site-header')?.offsetHeight||0;
       const globeTop=headerHeight+48;
       const room=Math.max(250,height-globeTop-65);
-      const radius=mobile?Math.min(height*.15,width*.34):Math.min(room*.43,width*.195);
+      const mobileGlobe=mobile?mobileOpeningGlobe(height,width):null;
+      const radius=mobile?mobileGlobe.radius:Math.min(room*.43,width*.195);
       const finalRadius=Math.max(width,height)*2.1;
       const cx=width*((mobile ? .5:.745)+((mobile ? .5:.5)-(mobile ? .5:.745))*smooth(0,.31,travel));
-      const restingY=mobile?height*.92:globeTop+room*.5;
+      const restingY=mobile?mobileGlobe.y:globeTop+room*.5;
       const scene=stage.closest('.about-hero');
       scene?.style.setProperty('--opening-globe-y',restingY+'px');
       scene?.style.setProperty('--opening-globe-radius',radius+'px');
@@ -532,8 +540,9 @@
     const x = rect.left + rect.width * (cinematic?(mobile ? .5:.745):coverageMode ? .5:mobile ? .5:.75);
     const headerHeight=document.querySelector('.site-header')?.offsetHeight||0;
     const room=Math.max(250,rect.height-headerHeight-48-65);
-    const y=rect.top+(cinematic?(mobile?rect.height*.92:headerHeight+48+room*.5):rect.height*(coverageMode?.5:mobile?.29:.5));
-    const radius = cinematic ? (mobile?Math.min(rect.height*.15,rect.width*.34):Math.min(room*.43,rect.width*.195)) : coverageMode ? Math.min(rect.height * .4, rect.width * .4) : mobile ? Math.min(rect.height * .215, rect.width * .42) : Math.min(rect.height * .34, rect.width * .31);
+    const mobileGlobe=cinematic&&mobile?mobileOpeningGlobe(rect.height,rect.width):null;
+    const y=rect.top+(cinematic?(mobile?mobileGlobe.y:headerHeight+48+room*.5):rect.height*(coverageMode?.5:mobile?.29:.5));
+    const radius = cinematic ? (mobile?mobileGlobe.radius:Math.min(room*.43,rect.width*.195)) : coverageMode ? Math.min(rect.height * .4, rect.width * .4) : mobile ? Math.min(rect.height * .215, rect.width * .42) : Math.min(rect.height * .34, rect.width * .31);
     if (Math.hypot(event.clientX - x, event.clientY - y) > radius * 1.1) return;
     dragging = true;
     coverageReturning = false;
