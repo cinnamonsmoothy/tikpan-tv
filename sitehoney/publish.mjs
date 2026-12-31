@@ -47,7 +47,6 @@ export function homeNews(html,posts,card,config){
   const topPattern=/<div class="news-top" id="news-top"><\/div>/;
   if(!topPattern.test(html))throw new Error('Homepage news mount changed; update the SiteHoney adapter before deploying.');
   html=html.replace(topPattern,`<div class="news-top${cards.length===1?' news-top--single':''}" id="news-top">${top}</div>`).replace('<div class="news-card-grid" id="news-grid"></div>',`<div class="news-card-grid" id="news-grid">${cards.slice(4).join('')}</div>`);
-  html=html.replace(/(<div class="news-more">[\s\S]*?<\/button><\/div>)/,'$1<div class="news-all-stories"><a href="/blog/">All news &amp; articles</a></div>');
   html=html.replace('<noscript><p>Enable JavaScript to browse the articles.</p></noscript>','<noscript><p><a href="/blog/">Read all news and articles</a></p></noscript>');
   return html.replace('<head>','<head><link rel="canonical" href="https://tikpan.tv/">');
 }

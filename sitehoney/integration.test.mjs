@@ -47,7 +47,7 @@ test('homepage exposes crawlable story links while preserving video and radio se
   const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
   const card=await readFile(new URL('./card.html',import.meta.url),'utf8');
   const result=homeNews(html,[fixture],card,config);
-  assert.match(result,/href="https:\/\/tikpan.tv\/blog\/integration-verification\/"/);assert.match(result,/href="\/blog\/"/);
+  assert.match(result,/href="https:\/\/tikpan.tv\/blog\/integration-verification\/"/);assert.doesNotMatch(result,/news-all-stories|All news &amp; articles/);
   for(const id of ['featured','radio','news']){assert.ok(html.includes('id="'+id+'"'));assert.ok(result.includes('id="'+id+'"'));}
   assert.match(result,/story-card--lead/);assert.doesNotMatch(result,/sample-/);
   assert.match(homeNews(html,[],card,config),/New stories are on the way/);
