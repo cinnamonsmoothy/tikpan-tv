@@ -103,3 +103,29 @@
   .category-banner .category-links{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:0;padding:0;min-height:48px;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:12px}
   .category-banner .category-links>a{flex:0 0 auto;white-space:nowrap;min-height:48px;padding:13px 16px;font-size:15px;line-height:1.4}
 }
+
+/* A thumbnail's aspect ratio must never expand its grid column to match tall text. */
+.story-image{min-width:0;max-width:100%}
+@media(max-width:600px){
+  .newsroom .news-headlines .story-card .story-card-link,
+  .newsroom .news-card-grid .story-card .story-card-link{grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:start}
+  .newsroom .news-headlines .story-card .story-image,
+  .newsroom .news-card-grid .story-card .story-image{width:100%;height:auto;aspect-ratio:1.1;align-self:start}
+  .continent-grid .story-card .story-image,
+  .topic-lead .story-card .story-image{width:100%;height:auto;align-self:start}
+  .story-card-copy,.latest-copy,.topic-text-copy{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Mobile story rows follow the compact Latest layout, with dates always visible. */
+@media(max-width:600px){
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card .story-card-copy{display:flex;flex-direction:column;padding:0}
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card h3{order:0;font:600 16px/1.45 var(--font);letter-spacing:0;margin:0}
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card .story-meta{order:1;display:flex;align-items:baseline;gap:4px;margin-top:8px;font-size:14px;font-weight:400;line-height:1.45;color:var(--muted)}
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card .story-meta>span{text-transform:none;letter-spacing:0;font-weight:400}
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card .story-meta>span:after{content:" ·"}
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card .story-meta time{display:inline;font-size:14px;font-weight:400}
+  .newsroom :is(.news-headlines,.news-card-grid) .story-card .story-card-copy>p{display:none}
+}
+
+/* Mobile category tabs meet the viewport edges without empty end gutters. */
+@media(max-width:800px){.category-banner{width:100%;max-width:none;margin-inline:0}.category-banner .category-links{margin-inline:0;scroll-padding-inline:0}}
