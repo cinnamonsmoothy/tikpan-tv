@@ -79,7 +79,7 @@ export async function publishArchitecture({output,posts,catalogue,origin}){
     html=html.replace(/"@type":"BlogPosting"/g,'"@type":"NewsArticle"');
     const category=catalogue.articles.find(a=>a.id===post.id)?.categories[0]||'news';
     const label=catalogue.categories.find(c=>c.id===category)?.label||'News';
-    html=html.replace(/<nav class="article-breadcrumb"[\s\S]*?<\/nav>/,`<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="${categoryPath(category)}">${escape(label)}</a><span>/</span><span aria-current="page">${escape(post.title)}</span></nav>`);
+    html=html.replace(/<nav class="article-breadcrumb"[\s\S]*?<\/nav>/g,'');
     html=rewrite(html,r.path).replace('</head>',breadcrumb(origin,[['Home','/'],[label,categoryPath(category)],[post.title,r.path]])+'</head>');
     await writePage(r.path,html);sitemap.push({path:r.path,lastmod:post.updatedAt});
   }

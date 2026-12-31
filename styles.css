@@ -337,3 +337,7 @@ a.cta-playback[href*="youtube.com/@TikpanTV"]:before,.search-form .search-button
   html.mobile-header-visible .news-category-region>.category-banner{top:var(--mobile-header-height,110px)}
 }
 @media(prefers-reduced-motion:reduce){.site-header,.news-category-region>.category-banner{transition:none}}
+
+/* Keep breathing room beneath the story control even when ads are hidden. */
+@media(min-width:801px){.newsroom .news-more{padding-bottom:48px}}
+@media(max-width:800px){.masthead .brand>span{display:none}}
